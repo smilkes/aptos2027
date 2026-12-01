@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="theme-color" content="#ff6c28">
 <title>Aptos en Bogotá ✳ Lista familiar</title>
-<link rel="stylesheet" href="styles.css?v=2">
-<script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=4">
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#content">Ir al contenido</a>
@@ -20,31 +20,41 @@
 </header>
 <main id="content" class="shell">
  <section id="unlock-view" class="unlock-panel framed" aria-labelledby="unlock-heading">
-  <div class="section-kicker">✳ ENTRADA FAMILIAR</div>
+  
   <h2 id="unlock-heading">Hola, ¡bienvenidos!</h2>
-  <p>Esta es una lista para mirar apartamentos y llamar a preguntar. Los anuncios pueden cambiar.</p>
+  
   <form id="unlock-form">
    <label for="password">Escribe la clave familiar</label>
    <div class="password-row"><input id="password" type="password" required autocomplete="current-password" placeholder="Tu clave" aria-describedby="password-help"><button id="unlock-button" type="submit" class="btn btn-black">Entrar <span aria-hidden="true">↗</span></button></div>
-   <p id="password-help" class="help">La clave es la misma que usabas en la página anterior.</p>
+   <p id="password-help" class="help"><small>Versión del sitio: 2026-12-01 / etapa 1.</small></p>
    <p id="unlock-error" class="form-error" role="alert" aria-live="polite"></p>
   </form>
  </section>
  <div id="app-view" hidden>
   <section class="intro-grid" aria-label="Introducción">
-   <div class="intro-copy"><div class="section-kicker">✳ ENCUENTRA TU PRÓXIMO HOGAR</div><h2>Un lugar<br><span class="orange-underline">para estar bien.</span></h2><p>Compara apartamentos, revisa los barrios y guarda cuáles ya miraste.</p><div id="last-update" class="small-meta"></div></div>
-   <aside class="safety framed"><div class="safety-icon" aria-hidden="true">!</div><h3>Antes de visitar</h3><p>Llama para confirmar disponibilidad y precio total. No envíes dinero ni documentos personales sin comprobar quién arrienda.</p></aside>
+   <div class="intro-copy"><h2>Abre el anuncio,<br><span class="orange-underline">mira las fotos</span><br>y luego llama.</h2><p>La información aquí es corta a propósito. Lo más importante es entrar al anuncio original.</p><div id="last-update" class="small-meta"></div></div>
+   <aside class="safety framed"><div class="safety-icon" aria-hidden="true">!</div><h3>Antes de visitar</h3><p>Confirma disponibilidad, precio total y condiciones. No envíes dinero ni documentos antes de verificar.</p></aside>
   </section>
   <section class="overview" aria-label="Resumen"><div class="count-card framed"><span id="count-listings" class="count">—</span><span>apartamentos<br>para consultar</span></div><div class="count-card framed"><span id="count-neighborhoods" class="count">—</span><span>barrios<br>en la lista</span></div><div class="count-card framed orange"><span id="count-checked" class="count">0</span><span>ya miraste<br>en este celular</span></div></section>
   <section class="browse" id="browse">
-   <div class="section-heading"><div><div class="section-kicker">01 / EMPIEZA AQUÍ</div><h2>Apartamentos <span class="scribble">destacados ✳</span></h2></div><p>Opciones para comenzar a llamar. Estar anunciado no confirma que siga libre.</p></div>
+   <div class="section-heading compact"><h2>4 opciones para empezar</h2></div>
    <div id="featured" class="feature-grid"></div>
   </section>
-  <section class="all-section" id="all-section"><div class="section-heading"><div><div class="section-kicker">02 / BUSCA A TU MANERA</div><h2>Todos los apartamentos <span aria-hidden="true">✦</span></h2></div><p>Elige un barrio o busca por precio y características.</p></div>
-   <div class="filters framed"><label class="search-label" for="search">Buscar barrio o inmobiliaria<input type="search" id="search" placeholder="Por ejemplo: Restrepo"></label><div class="filter-controls"><label for="neighborhood-filter">Barrio<select id="neighborhood-filter"><option value="">Todos los barrios</option></select></label><label class="checkbox-filter"><input id="easy-access" type="checkbox"> Mostrar solo 1.º/2.º piso o ascensor</label><label class="checkbox-filter"><input id="unchecked-only" type="checkbox"> Mostrar solo los que no he mirado</label></div><button id="reset-filters" class="text-btn" type="button">Limpiar filtros ↺</button></div>
+  <section class="all-section" id="all-section"><div class="section-heading compact"><h2>Todos los apartamentos</h2></div>
+   <div class="filters framed"><label class="search-label" for="search">Buscar barrio o inmobiliaria<input type="search" id="search" placeholder="Por ejemplo: Restrepo"></label><div class="filter-controls"><label for="neighborhood-filter">Barrio<select id="neighborhood-filter"><option value="">Todos los barrios</option></select></label><label class="checkbox-filter"><input id="easy-access" type="checkbox"> Solo 1.º/2.º piso o ascensor</label><label class="checkbox-filter"><input id="unchecked-only" type="checkbox"> Solo los que no he mirado</label></div><button id="reset-filters" class="text-btn" type="button">Limpiar filtros ↺</button></div>
    <div id="results-summary" class="results-summary" aria-live="polite"></div><div id="neighborhood-list"></div>
   </section>
-  <footer><div class="footer-spark" aria-hidden="true">✳</div><strong>Hecho para nuestra familia.</strong><p>PROTOTIPO — Los anuncios fueron consultados en línea; disponibilidad, administración, recorrido y condiciones de la cuadra deben confirmarse. Los mapas muestran zonas aproximadas, no la dirección exacta.</p><p class="footer-small">La marca “Ya lo miré” se guarda solo en este navegador. No se comparte con la familia ni confirma la disponibilidad.</p></footer>
+  <footer><div class="footer-spark" aria-hidden="true">✳</div><strong>Hecho para nuestra familia.</strong><p>PROTOTIPO — Los anuncios fueron consultados en línea; disponibilidad, administración y condiciones del edificio deben confirmarse.</p><p class="footer-small">La marca “Ya lo miré” se guarda solo en este navegador.</p></footer>
  </div>
 </main>
+<script>
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    if (!window.__aptosScriptLoaded) {
+      var notice = document.getElementById('unlock-error');
+      if (notice) notice.textContent = 'No se pudo cargar la aplicación. Revisa que app.js, styles.css y listings.enc.json estén junto a index.html en GitHub.';
+    }
+  }, 1800);
+});
+</script>
 </body></html>
