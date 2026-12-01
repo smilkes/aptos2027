@@ -47,10 +47,8 @@ function card(x, featured = false){
   el.id = (featured ? 'featured-' : 'all-') + x.id;
   const phone = x.phone?.replace(/[^0-9+]/g,'');
   const adminLine = x.admin === 0 ? 'Administración incluida' : x.admin != null ? `Administración ${money(x.admin)} · Total ${money(x.total)}` : 'Administración por confirmar';
-  const image = x.image ? `<img src="${htmlSafe(x.image)}" alt="Foto del apartamento en ${htmlSafe(x.neighborhood)}" loading="lazy">` : `<span>foto del anuncio</span>`;
   el.innerHTML = `
-    <div class="card-image">${image}</div>
-    <div class="card-neighborhood">${htmlSafe(x.neighborhood)}</div>
+    <div class="card-neighborhood"><span class="neighborhood-asterisk" aria-hidden="true">*</span><span>${htmlSafe(x.neighborhood)}</span></div>
     <div class="card-price">${money(x.rent)}</div>
     <div class="card-meta">${htmlSafe(x.features)}</div>
     <div class="card-agency">${htmlSafe(x.agency)}</div>
