@@ -1,26 +1,50 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="theme-color" content="#153b44"><title>Apartamentos Bogotá — lista por barrios y mapas</title><style>
-*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Arial,sans-serif;line-height:1.5;color:#162d35;background:#f4f7f6;margin:0;font-size:21px}header{background:#153b44;color:#fff;padding:28px 20px}.wrap{max-width:690px;margin:auto}main{padding:22px 18px 60px}h1{font-size:34px;line-height:1.15;margin:0 0 8px}h2{font-size:29px;line-height:1.3}p{margin:12px 0 18px}.card{background:#fff;padding:25px 22px;border-radius:16px;border:2px solid #b3c9c8}.tag{font-size:17px;font-weight:bold;letter-spacing:.04em}.notice{border-left:6px solid #aa6e16;background:#fff6df;padding:13px 18px;margin:18px 0;border-radius:7px}label{display:block;font-weight:750;margin:26px 0 8px}input{font-size:25px;padding:18px 14px;width:100%;border:3px solid #3e6570;border-radius:10px;background:white;color:#152c34}button{font-size:24px;font-weight:800;background:#147457;color:white;border:0;border-radius:12px;display:block;width:100%;margin:18px 0 8px;padding:18px;min-height:65px}button:disabled{opacity:.6}a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid #e3a42b;outline-offset:2px}#error{font-weight:bold;color:#90251b}small{font-size:17px} @media(max-width:380px){h1{font-size:29px}body{font-size:19px}}
-</style></head><body><header><div class="wrap"><h1>Apartamentos en Bogotá</h1><div class="tag">PROTOTIPO · USO FAMILIAR</div></div></header><main class="wrap"><div class="notice"><b>Evita estafas.</b> No ofrezcas ni pagues anticipos antes de visitar el apartamento y verificar quién lo arrienda. No envíes documentos personales a desconocidos.</div><section class="card" aria-labelledby="acceso"><h2 id="acceso">Entra a la lista de apartamentos</h2><p>Esta lista es una ayuda para buscar vivienda. Los anuncios y teléfonos todavía deben confirmarse.</p><form id="unlock"><label for="pw">Escribe la clave que te envió tu familiar:</label><input id="pw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="help"><small id="help">Si no tienes la clave, pídesela a tu familiar por WhatsApp.</small><button id="go" type="submit">VER APARTAMENTOS</button><p id="error" role="alert" aria-live="polite"></p></form></section><p><small>Esta página no solicita documentos, pagos ni datos personales. La clave solo abre la lista en tu dispositivo.</small></p></main>
-<script>
-'use strict';
-const salt='4PI6tp8uNkrc98P/1pLOrQ==', iv='FT8HGOhqwn0q8EI7', payload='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', iters=310000;
-const bytes=(b)=>Uint8Array.from(atob(b), x=>x.charCodeAt(0));
-const form=document.getElementById('unlock'), status=document.getElementById('error'), go=document.getElementById('go');
-form.addEventListener('submit',async(ev)=>{
-  ev.preventDefault();status.textContent='';go.disabled=true;go.textContent='ABRIENDO…';
-  try{
-    if(!window.crypto || !crypto.subtle)throw new Error('browser');
-    const pass=document.getElementById('pw').value;
-    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
-    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(salt),iterations:iters,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    // Encrypted contents are unavailable to browsers and crawlers without the password.
-    const plaintext=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(iv),additionalData:new TextEncoder().encode('apartamentos-bogota-v1')},key,bytes(payload));
-    const html=new TextDecoder().decode(plaintext);
-    document.open();document.write(html);document.close();
-  }catch(e){
-    status.textContent=e.message==='browser'?'Abre el enlace en Chrome, Safari u otro navegador actualizado.':'La clave no funcionó. Revísala e inténtalo otra vez.';
-    go.disabled=false;go.textContent='VER APARTAMENTOS';
-  }
-});
-</script></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="theme-color" content="#ff6c28">
+<title>Aptos en Bogotá ✳ Lista familiar</title>
+<link rel="stylesheet" href="styles.css?v=2">
+<script defer src="app.js?v=2"></script>
+</head>
+<body>
+<a class="skip" href="#content">Ir al contenido</a>
+<div class="topline" aria-hidden="true"><span>✳</span> APARTAMENTOS EN BOGOTÁ <span>✳</span></div>
+<header class="site-header">
+ <div class="shell head-row">
+  <div class="brand"><span class="brand-symbol" aria-hidden="true">✳</span><div><div class="eyebrow">LISTA FAMILIAR / PROTOTIPO</div><h1>Apartamentos<br><em>para mirar.</em></h1></div></div>
+  <div class="header-art" aria-hidden="true"><div class="house-illustration"><div class="roof"></div><div class="house-body"><span>▣</span><span>▣</span><span>▯</span></div></div><span class="spark spark-a">✳</span><span class="spark spark-b">✦</span></div>
+ </div>
+</header>
+<main id="content" class="shell">
+ <section id="unlock-view" class="unlock-panel framed" aria-labelledby="unlock-heading">
+  <div class="section-kicker">✳ ENTRADA FAMILIAR</div>
+  <h2 id="unlock-heading">Hola, ¡bienvenidos!</h2>
+  <p>Esta es una lista para mirar apartamentos y llamar a preguntar. Los anuncios pueden cambiar.</p>
+  <form id="unlock-form">
+   <label for="password">Escribe la clave familiar</label>
+   <div class="password-row"><input id="password" type="password" required autocomplete="current-password" placeholder="Tu clave" aria-describedby="password-help"><button id="unlock-button" type="submit" class="btn btn-black">Entrar <span aria-hidden="true">↗</span></button></div>
+   <p id="password-help" class="help">La clave es la misma que usabas en la página anterior.</p>
+   <p id="unlock-error" class="form-error" role="alert" aria-live="polite"></p>
+  </form>
+ </section>
+ <div id="app-view" hidden>
+  <section class="intro-grid" aria-label="Introducción">
+   <div class="intro-copy"><div class="section-kicker">✳ ENCUENTRA TU PRÓXIMO HOGAR</div><h2>Un lugar<br><span class="orange-underline">para estar bien.</span></h2><p>Compara apartamentos, revisa los barrios y guarda cuáles ya miraste.</p><div id="last-update" class="small-meta"></div></div>
+   <aside class="safety framed"><div class="safety-icon" aria-hidden="true">!</div><h3>Antes de visitar</h3><p>Llama para confirmar disponibilidad y precio total. No envíes dinero ni documentos personales sin comprobar quién arrienda.</p></aside>
+  </section>
+  <section class="overview" aria-label="Resumen"><div class="count-card framed"><span id="count-listings" class="count">—</span><span>apartamentos<br>para consultar</span></div><div class="count-card framed"><span id="count-neighborhoods" class="count">—</span><span>barrios<br>en la lista</span></div><div class="count-card framed orange"><span id="count-checked" class="count">0</span><span>ya miraste<br>en este celular</span></div></section>
+  <section class="browse" id="browse">
+   <div class="section-heading"><div><div class="section-kicker">01 / EMPIEZA AQUÍ</div><h2>Apartamentos <span class="scribble">destacados ✳</span></h2></div><p>Opciones para comenzar a llamar. Estar anunciado no confirma que siga libre.</p></div>
+   <div id="featured" class="feature-grid"></div>
+  </section>
+  <section class="all-section" id="all-section"><div class="section-heading"><div><div class="section-kicker">02 / BUSCA A TU MANERA</div><h2>Todos los apartamentos <span aria-hidden="true">✦</span></h2></div><p>Elige un barrio o busca por precio y características.</p></div>
+   <div class="filters framed"><label class="search-label" for="search">Buscar barrio o inmobiliaria<input type="search" id="search" placeholder="Por ejemplo: Restrepo"></label><div class="filter-controls"><label for="neighborhood-filter">Barrio<select id="neighborhood-filter"><option value="">Todos los barrios</option></select></label><label class="checkbox-filter"><input id="easy-access" type="checkbox"> Mostrar solo 1.º/2.º piso o ascensor</label><label class="checkbox-filter"><input id="unchecked-only" type="checkbox"> Mostrar solo los que no he mirado</label></div><button id="reset-filters" class="text-btn" type="button">Limpiar filtros ↺</button></div>
+   <div id="results-summary" class="results-summary" aria-live="polite"></div><div id="neighborhood-list"></div>
+  </section>
+  <footer><div class="footer-spark" aria-hidden="true">✳</div><strong>Hecho para nuestra familia.</strong><p>PROTOTIPO — Los anuncios fueron consultados en línea; disponibilidad, administración, recorrido y condiciones de la cuadra deben confirmarse. Los mapas muestran zonas aproximadas, no la dirección exacta.</p><p class="footer-small">La marca “Ya lo miré” se guarda solo en este navegador. No se comparte con la familia ni confirma la disponibilidad.</p></footer>
+ </div>
+</main>
+</body></html>
