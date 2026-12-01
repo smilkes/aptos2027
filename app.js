@@ -11,7 +11,7 @@ const base64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 function persistChecked(){ try { localStorage.setItem(storageKey, JSON.stringify([...checked])); } catch {} }
 function refreshCount(){ $('count-checked').textContent = checked.size; }
 async function unlock(password){
-  const response = await fetch('listings.enc.json?edition=20261201-stage1b', { cache:'no-store' });
+  const response = await fetch('listings.enc.json?edition=muzu-20261130-1', { cache:'no-store' });
   if(!response.ok) throw new Error('No se pudo cargar la lista. Revisa tu conexión.');
   const data = await response.json();
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
@@ -48,7 +48,7 @@ function card(x, featured = false){
   const phone = x.phone?.replace(/[^0-9+]/g,'');
   const adminLine = x.admin === 0 ? 'Administración incluida' : x.admin != null ? `Administración ${money(x.admin)} · Total ${money(x.total)}` : 'Administración por confirmar';
   el.innerHTML = `
-    <div class="card-neighborhood"><span class="neighborhood-asterisk" aria-hidden="true">*</span><span>${htmlSafe(x.neighborhood)}</span></div>
+    <div class="card-topline"><div class="card-neighborhood"><span class="neighborhood-asterisk" aria-hidden="true">*</span><span>${htmlSafe(x.neighborhood)}</span></div></div>
     <div class="card-price">${money(x.rent)}</div>
     <div class="card-meta">${htmlSafe(x.features)}</div>
     <div class="card-agency">${htmlSafe(x.agency)}</div>
@@ -105,31 +105,19 @@ function renderNeighborhoods(){
     const section = document.createElement('section');
     section.className = 'neighborhood';
     section.id = 'barrio-' + name.toLowerCase().replace(/[^a-z]/g,'-');
-    section.innerHTML = `<div class="neighborhood-head"><h3>${htmlSafe(name)}</h3><span class="count-chip">${items.length} opción${items.length===1?'':'es'}</span></div><p class="neighborhood-description">${htmlSafe(info.description)}</p>`;
-    const tools = document.createElement('div');
-    tools.className = 'neighborhood-tools';
-    const directions = document.createElement('a');
-    directions.textContent = '↗ Ver ruta al centro';
-    directions.target = '_blank';
-    directions.rel = 'noopener noreferrer';
-    directions.href = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(name + ', Bogotá, Colombia') + '&destination=' + encodeURIComponent(info.destination) + '&travelmode=transit';
-    tools.append(directions);
-    const details = document.createElement('details');
-    const summary = document.createElement('summary');
-    summary.textContent = '✳ Ver mapa del barrio';
-    details.append(summary);
-    details.addEventListener('toggle', () => {
-      if(details.open && !details.querySelector('iframe')){
-        const iframe = document.createElement('iframe');
-        iframe.src = info.map;
-        iframe.loading = 'lazy';
-        iframe.title = 'Mapa aproximado de ' + name;
-        iframe.referrerPolicy = 'no-referrer-when-downgrade';
-        details.append(iframe);
-      }
-    });
-    tools.append(details);
-    section.append(tools);
+    section.innerHTML = `<div class="neighborhood-head"><h3>${htmlSafe(name)}</h3><span class="count-chip">${items.length} opción${items.length===1?'':'es'}</span></div>`;
+    const destination = info.destination;
+    const origin = info.transit.origin;
+    // Transit-directions map displayed immediately, with no extra map button.
+    // This is a legacy Google Maps embed URL; Google may restrict transit rendering.
+    const embed = 'https://www.google.com/maps?output=embed&saddr=' + encodeURIComponent(origin) + '&daddr=' + encodeURIComponent(destination) + '&dirflg=r';
+    const route = document.createElement('div');
+    route.className = 'commute-card';
+    route.innerHTML = `<div class="commute-info">
+        <div class="commute-main"><strong>${htmlSafe(info.transit.estimate)}</strong><span> aprox. en transporte público</span></div>
+        <p>${htmlSafe(info.transit.mode)} · ${htmlSafe(info.transit.detail)}</p>
+      </div><div class="commute-map"><iframe loading="lazy" title="Recorrido en transporte público desde ${htmlSafe(name)} hasta Avenida Jiménez con carrera 7" referrerpolicy="no-referrer-when-downgrade" src="${htmlSafe(embed)}"></iframe></div>`;
+    section.append(route);
     const grid = document.createElement('div');
     grid.className = 'card-grid';
     items.sort((a,b) => a.rent - b.rent).forEach(x => grid.append(card(x)));

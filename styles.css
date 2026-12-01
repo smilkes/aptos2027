@@ -5,3 +5,26 @@
 
 /* Compact photo-free cards; neighborhood is the first visible element. */
 .apartment-card{gap:0}.card-neighborhood{align-self:flex-start;margin-top:0;margin-bottom:14px;box-shadow:3px 3px 0 var(--ink)}.card-actions .btn-orange{font-size:20px;min-height:62px}.card-price{margin-top:2px}
+
+/* Restored compact neighborhood pill: right aligned, green text asterisk, not emoji. */
+.card-topline{display:flex;justify-content:flex-end;margin:0 0 8px;min-height:36px}
+.card-neighborhood{margin:0;gap:5px!important;padding:2px 9px!important;font-size:11px!important;border:3px solid #16ad58!important;border-radius:999px;background:#fff;color:#171717;letter-spacing:.025em;line-height:1.1;align-self:start}
+.neighborhood-asterisk{color:#16ad58;font-size:27px!important;line-height:.8!important;font-weight:1000;display:inline-block;vertical-align:middle}
+.commute-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:2.5px solid #171717;overflow:hidden;border-radius:20px;background:#fff;margin:14px 0 24px;box-shadow:4px 4px 0 #171717}
+.commute-info{padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.commute-main strong{font-size:clamp(23px,3vw,30px);letter-spacing:-.04em}
+.commute-main span{font-size:14px;font-weight:650}
+.commute-info p{font-size:15px;margin:0}.commute-info small{display:block;font-size:12px;color:#555;line-height:1.4}
+.route-button{margin-top:auto;font-weight:850;background:#ff6c28;border:2px solid #171717;padding:12px 15px;border-radius:12px;display:inline-block;box-shadow:3px 3px 0 #171717;text-align:center}
+.commute-map{min-height:250px;border-left:2.5px solid #171717;position:relative;background:#e8eee5}
+.commute-map iframe{width:100%;height:100%;min-height:250px;display:block;border:0}
+.commute-map-hint{position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(255,255,255,.92);border-radius:5px;font-size:10px;padding:4px 6px;max-width:230px}
+@media(max-width:760px){.commute-card{grid-template-columns:1fr}.commute-map{min-height:220px;border-left:0;border-top:2.5px solid #171717}.commute-map iframe{min-height:220px}.route-button{width:100%}}
+
+/* Rutas visibles, sin botones: mapa completo arriba del resumen. */
+.commute-card{display:flex;flex-direction:column;overflow:hidden}
+.commute-map{order:0;border:0;border-bottom:2.5px solid #171717;min-height:380px}
+.commute-map iframe{height:380px;min-height:380px;width:100%;display:block}
+.commute-info{order:1;padding:14px 20px;gap:4px}
+.commute-info p{font-size:14px;color:#444}
+@media (max-width:680px){.commute-map,.commute-map iframe{min-height:290px;height:290px}}
